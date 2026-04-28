@@ -1,7 +1,7 @@
-# 生成的图片/卡片（Darwin Skill 产物）
-*.png
-*.jpg
-*.gif
+# 生成的临时图片（Darwin Skill 产物，根目录）
+/*.png
+/*.jpg
+/*.gif
 
 # 临时文件
 *.tmp
