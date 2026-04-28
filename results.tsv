@@ -1,0 +1,8 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-04-29T01:00	baseline	github-demand-radar	-	67.4	baseline	-	初始评估(实测Phase1命令失效)	dry_run
+2026-04-29T01:00	45154d2	github-demand-radar	67.4	80.4	keep	实测表现+整体架构	修复Phase1 Search API Bug	full_test
+2026-04-29T01:00	75deb3c	github-demand-radar	80.4	82.6	keep	检查点设计	Phase4写文件前确认检查点	dry_run
+2026-04-29T01:00	492d5d2	github-demand-radar	82.6	84.1	keep	边界条件覆盖	零结果Fallback路径	dry_run
+2026-04-29T01:04c903b35github-demand-radar81.182.5keep检查点设计(D4)PR模式入口确认+生成报告触发词dry_run
+2026-04-29T01:049e78673github-demand-radar82.584.5keep边界条件覆盖(D3)Phase1 前置gh auth+repo存在检查dry_run
+2026-04-29T01:04126eed0github-demand-radar84.585.3keepFrontmatter质量(D1)中文触发词+PR模式描述dry_run
