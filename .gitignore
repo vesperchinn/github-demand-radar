@@ -1,0 +1,9 @@
+# 生成的图片/卡片（Darwin Skill 产物）
+*.png
+*.jpg
+*.gif
+
+# 临时文件
+*.tmp
+*.bak
+.DS_Store
