@@ -58,14 +58,23 @@ def collect(repo, since):
         if i["reactions"]["total_count"] >= 3 or i["comments"] >= 3
     ]
 
+def issue_score(item):
+    return item["reactions"] + item["comments"] * 2
+
+def is_high(item):
+    return item["reactions"] >= 8 or item["comments"] >= 6
+
+def is_medium(item):
+    return 5 <= item["reactions"] <= 7 or 4 <= item["comments"] <= 5
+
 def score(items):
-    high   = sorted(
-        [i for i in items if i["reactions"] >= 8 or i["comments"] >= 6],
-        key=lambda x: -(x["reactions"] + x["comments"] * 2)
+    high = sorted(
+        [i for i in items if is_high(i)],
+        key=lambda x: -issue_score(x)
     )
     medium = sorted(
-        [i for i in items if 5 <= i["reactions"] <= 7 or 4 <= i["comments"] <= 5],
-        key=lambda x: -(x["reactions"] + x["comments"] * 2)
+        [i for i in items if not is_high(i) and is_medium(i)],
+        key=lambda x: -issue_score(x)
     )
     return high, medium
 
@@ -121,7 +130,7 @@ def main():
     parser = argparse.ArgumentParser(description="GitHub Demand Radar scanner")
     parser.add_argument("--repo", help="Scan a specific repo only (owner/repo)")
     parser.add_argument("--days", type=int, default=30, help="Scan window in days (default: 30)")
-    parser.add_argument("--output", default=".", help="Output directory for report .md file")
+    parser.add_argument("--output", default="reports", help="Output directory for report .md file")
     args = parser.parse_args()
 
     since = (datetime.now() - timedelta(days=args.days)).strftime("%Y-%m-%d")

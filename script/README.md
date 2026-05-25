@@ -16,7 +16,7 @@ python3 --version  # 3.8+
 ## 快速使用
 
 ```bash
-# 默认扫描 4 个明星仓库，输出 markdown 报告
+# 默认扫描 4 个明星仓库，输出 markdown 报告到 reports/
 python3 script/scan.py
 
 # 指定单一仓库
@@ -29,19 +29,13 @@ python3 script/scan.py --days 7
 python3 script/scan.py --output /path/to/reports/
 ```
 
-## CI / 定时自动化
+## Cron / 定时自动化
 
-项目内置 GitHub Actions 工作流，每天 UTC 01:00（= 北京时间 09:00）自动运行：
+可以用 cron 每天定时执行，例如每天北京时间 09:00 运行：
 
-```yaml
-# .github/workflows/demand-radar.yml
-on:
-  schedule:
-    - cron: '0 1 * * *'  # UTC 01:00 = Asia/Shanghai 09:00
-  workflow_dispatch:
+```cron
+0 9 * * * cd /path/to/github-demand-radar && mkdir -p logs && python3 script/scan.py >> logs/demand-radar.log 2>&1
 ```
-
-在 GitHub 上启用：仓库 → Actions → 选择 "Daily GitHub Demand Radar" → Enable
 
 ## 输出
 
