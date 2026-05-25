@@ -1,0 +1,29 @@
+name: Daily GitHub Demand Radar
+
+on:
+  schedule:
+    # Run at 09:00 Asia/Shanghai (01:00 UTC)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Scan window in days'
+        required: false
+        default: '30'
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run scanner
+        run: python3 script/scan.py --output .
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: demand-radar-report
+          path: report_*.md
+          retention-days: 7
